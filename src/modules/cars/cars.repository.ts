@@ -6,7 +6,7 @@ import { Car } from './cars.entity.js';
 
 
 @Injectable()
-class CarsRepositiry {
+class CarsRepository {
   constructor(
     @InjectRepository(Car)
     private readonly repository: Repository<Car>,
@@ -15,13 +15,23 @@ class CarsRepositiry {
     return this.repository.save(car);
   }
   async findAllActive(): Promise<Car[]> {
-    return this.repository.findBy({ active: true });
+    return this.repository.find({ 
+      where: {active: true},
+      relations: {
+        owner: true,
+      },
+     });
   }
   async findById(id: number): Promise<Car | null> {
-    return this.repository.findOneBy({ id });
+    return this.repository.findOne({
+      where: {id},
+      relations: {
+        owner: true,
+      },
+    });
   }
   async deleteById(id: number): Promise<void> {
     await this.repository.delete(id);
   }
 }
-export { CarsRepositiry };
+export { CarsRepository };
