@@ -1,4 +1,4 @@
-// Repository - это файл в котором мы изолируем работу с БД от бизнес логики приложения
+// 2. Repository - это файл в котором мы изолируем работу с БД от бизнес логики приложения (как мы комуницируем с преожением)
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";

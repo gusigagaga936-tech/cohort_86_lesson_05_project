@@ -1,4 +1,5 @@
 // service - файл в котором мы изолируем бизнес логику нашего модуля
+// бизнес логика - вызываем готовые методы, вызываем готовые цепочки
 import { Injectable } from '@nestjs/common';
 
 import { UserRepository } from './users.repository.js';
