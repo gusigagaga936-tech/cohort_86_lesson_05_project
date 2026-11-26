@@ -5,11 +5,15 @@ import PoliciesService from './policies.service.js';
 import { PolicyRepository } from './policies.repository.js';
 import { CarsModule } from '../cars/cars.module.js';
 import { Policy } from './policies.entity.js';
+import {UsersModule} from '../users/users.module.js'
+import {PoliciesMapper} from './dto/index.js'
+import PoliciesController from './policies.controller.js';
 
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Policy]), CarsModule],
-  providers: [PoliciesService, PolicyRepository],
+  controllers: [PoliciesController],
+  imports: [TypeOrmModule.forFeature([Policy]), CarsModule, UsersModule],
+  providers: [PoliciesService, PolicyRepository, PoliciesMapper],
 })
 class PoliciesModule {}
 

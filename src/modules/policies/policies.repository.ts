@@ -19,6 +19,8 @@ class PolicyRepository {
       where: { active: true },
       relations: {
         cars: true,
+        holder: true,
+        agent: true,
       },
     });
   }
@@ -27,6 +29,8 @@ class PolicyRepository {
       where: { id },
       relations: {
         cars: true,
+        holder: true,
+        agent: true,
       },
     });
   }

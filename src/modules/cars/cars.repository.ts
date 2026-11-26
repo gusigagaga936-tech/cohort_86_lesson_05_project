@@ -34,4 +34,5 @@ class CarsRepository {
     await this.repository.delete(id);
   }
 }
+
 export { CarsRepository };

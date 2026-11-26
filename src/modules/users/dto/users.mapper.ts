@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 // import { UserUpdateDto } from './requests/user.update-dto.js';
-import {UserSaveDto} from './requests/users.save.dto.js';
+import {UserSaveDto} from './requests/users.save-dto.js';
 import {UserDto} from './responses/users.dto.js';
 import {User} from '../users.entity.js';
 

@@ -15,7 +15,7 @@ class Policy {
     holder: User;
     @ManyToOne((): typeof User => User, {nullable: false})
     agent: User;
-    @ManyToMany(() => Car)
+    @ManyToMany(() => Car, {eager: true}) // без этогго параметра связи не загружаются по умолчанию
     @JoinTable({
         name: "pilicies_cars",
         joinColumn: {name: "policies_id", referencedColumnName: 'id'},
