@@ -1,3 +1,5 @@
+import { Validate, Length, Matches, NotContains } from 'class-validator';
+
 export class CarsSaveDto {
     // brand, model, year, vin, color
     brand: string;
