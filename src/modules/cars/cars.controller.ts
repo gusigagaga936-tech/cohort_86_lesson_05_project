@@ -44,7 +44,7 @@ class CarsController {
     }
 
     // Обновить существующую car по id
-    @Put("id")
+    @Put(":id")
     @HttpCode(HttpStatus.NO_CONTENT)
     async updateCarByIdRequest(
         @Param('id', ParseIntPipe) id: number,
