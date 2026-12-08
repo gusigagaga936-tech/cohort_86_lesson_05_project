@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+
 import { CarsRepository } from './cars.repository.js';
 import { Car } from './cars.entity.js';
 import { User } from '../users/users.entity.js';
@@ -7,6 +8,12 @@ import { CarsMapper } from './dto/cars.mappers.js';
 import { CarsDto } from './dto/responses/cars.dto.js';
 import { CarsSaveDto } from './dto/requests/cars.save-dto.js';
 import { CarsUpdateDto } from './dto/requests/cars.update-dto.js';
+
+import {
+  EntityNotFoundException,
+  EntitySaveException,
+  EntityUpdateException,
+} from '../../exceptions/index.js';
 
 @Injectable()
 class CarsService {
@@ -17,6 +24,11 @@ class CarsService {
   ) {}
 
   async createCar(saveDto: CarsSaveDto): Promise<CarsDto> {
+    const isVinExistsInDB = await this.repository.checkIsVinExists(saveDto.vin);
+    if (isVinExistsInDB) {
+      throw new EntitySaveException("Car", 'vin');
+    }
+
     const entity: Car = this.mapper.mapDtoToEntity(saveDto);
 
     entity.active = true;
@@ -28,25 +40,25 @@ class CarsService {
   async getAllActiveCars(): Promise<CarsDto[]> {
     const cars: Car[] = await this.repository.findAllActive();
 
+    if (cars.length === 0) {
+      throw new EntityNotFoundException("Car");
+    }
+
     return this.mapper.mapEntityListToDtoList(cars);
   }
 
-  async getActiveEntityById(id: number): Promise<Car | null> {
+  async getActiveEntityById(id: number): Promise<Car> {
     const car: Car | null = await this.repository.findById(id);
 
     if (!car || !car.active) {
-      return null;
+      throw new EntityNotFoundException("Car", id);
     }
 
     return car;
   }
 
-  async getActiveCarById(id: number): Promise<CarsDto | null> {
-    const car: Car | null = await this.getActiveEntityById(id);
-
-    if (!car || !car.active) {
-      return null;
-    }
+  async getActiveCarById(id: number): Promise<CarsDto> {
+    const car: Car = await this.getActiveEntityById(id);
 
     return this.mapper.mapEntityToDto(car);
   }
@@ -57,6 +69,8 @@ class CarsService {
     if (foundedCar) {
       foundedCar.color =carUpdateDto.newColor;
       await this.repository.save(foundedCar);
+    } else {
+      throw new EntityNotFoundException("Car", id);
     }
   }
 
@@ -66,6 +80,8 @@ class CarsService {
     if (car) {
       car.active = false;
       await this.repository.save(car);
+    } else {
+      throw new EntityNotFoundException("Car", id);
     }
   }
 
@@ -75,6 +91,8 @@ class CarsService {
     if (car && !car.active) {
       car.active = true;
       await this.repository.save(car);
+    } else {
+      throw new EntityNotFoundException("Car", id);
     }
   }
 
@@ -82,13 +100,14 @@ class CarsService {
     carId: number,
     ownerId: number,
   ): Promise<void> {
-    const car: Car | null = await this.getActiveEntityById(carId);
-    const owner: User | null = await this.usersService.getActiveEntityById(ownerId);
+    const car: Car = await this.getActiveEntityById(carId);
+    const owner: User = await this.usersService.getActiveEntityById(ownerId);
 
-    if (car && owner) {
-      car.owner = owner;
-      await this.repository.save(car);
+    if (car.owner.id && owner.id) {
+      throw new EntityUpdateException(`This user is already owner of that car`);
     }
+    car.owner = owner;
+    await this.repository.save(car);
   }
 }
 

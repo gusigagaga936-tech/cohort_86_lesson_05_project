@@ -1,4 +1,4 @@
-// 2. Repository - это файл в котором мы изолируем работу с БД от бизнес логики приложения (как мы комуницируем с преожением)
+// 2. Repository - это файл в котором мы изолируем работу с БД от бизнес логики приложения (как мы комуницируем с приложением)
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
@@ -31,6 +31,11 @@ private readonly repository: Repository<User>
     // удалить юзера по ID
     async deleteById(id: number): Promise<void> {
         await this.repository.delete(id)
+    }
+
+    // Проверят существует ли пользователь под переданным в качестве аргумента имейлом
+    async checkEmailExists(email: string): Promise<boolean> {
+        return this.repository.existsBy({email})
     }
 };
 
