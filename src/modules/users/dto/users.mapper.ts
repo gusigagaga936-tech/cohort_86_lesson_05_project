@@ -1,19 +1,22 @@
 import { Injectable } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 
-// import { UserUpdateDto } from './requests/user.update-dto.js';
 import {UserSaveDto} from './requests/users.save-dto.js';
 import {UserDto} from './responses/users.dto.js';
 import {User} from '../users.entity.js';
+import { ROLE } from '../enums/role.enum.js';
 
 @Injectable()
 export class UsersMapper {
     // клиент будет делать запрос на создане пользываетеля с таким обьектом entity
-    mapDtoToEntity (userSaveDto: UserSaveDto): User {
+    async mapDtoToEntity (userSaveDto: UserSaveDto): Promise<User> {
         const entity: User = new User();
 
         entity.email = userSaveDto.email;
-        entity.password = userSaveDto.password;
+        entity.password = await bcrypt.hash(userSaveDto.password, 10); // Promise<string> - хэшируем пароль перед сохранением в БД, passwort => "hash code"
         entity.name = userSaveDto.name;
+        entity.role = ROLE.CLIENT;
+        entity.active = true;
 
         return entity;
     }

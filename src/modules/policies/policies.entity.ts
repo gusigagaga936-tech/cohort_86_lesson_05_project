@@ -17,7 +17,7 @@ class Policy {
     agent: User;
     @ManyToMany(() => Car, {eager: true}) // без этогго параметра связи не загружаются по умолчанию
     @JoinTable({
-        name: "pilicies_cars",
+        name: "policies_cars",
         joinColumn: {name: "policies_id", referencedColumnName: 'id'},
         inverseJoinColumn: {name: "cars_id", referencedColumnName: 'id'}
     })
