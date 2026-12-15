@@ -1,7 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
-import { SwaggerModule } from '@nestjs/swagger'
-import { ValidationPipe} from '@nestjs/common'
+import { SwaggerModule } from '@nestjs/swagger';
+import { ValidationPipe} from '@nestjs/common';
+import 'dotenv/config';
 
 import { createSwaggerDocument } from './utils/swagger.js';
 
