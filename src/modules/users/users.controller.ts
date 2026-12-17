@@ -16,29 +16,35 @@ import { UsersService } from './users.service.js';
 import { UserSaveDto } from './dto/requests/users.save-dto.js';
 import { UserDto } from './dto/responses/users.dto.js';
 import { UserUpdateDto } from './dto/requests/user.update-dto.js';
+import { Public, Roles } from '../auth/auth.decorators.js';
+
 // localhost:3000/users
 @Controller('users')
 class UsersController {
   constructor(private readonly service: UsersService) {}
   // Запрос на создание пользователя
+  @Public()
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async createUserRequest(@Body() userSaveDto: UserSaveDto): Promise<UserDto> {
     return await this.service.createUser(userSaveDto);
   }
   // запрос на получение всех активных пользователей
+  @Roles(ROLE.ADMIN, ROLE.AGENT)
   @Get()
   async getAllActiveUsersRequest(): Promise<UserDto[]> {
     return await this.service.getAllActiveUsers();
   }
-
+  @Roles(ROLE.ADMIN, ROLE.AGENT)
   @Get(':id')
   async getUserByIdRequest(
     @Param('id', ParseIntPipe) id: number,
   ): Promise<UserDto | null> {
     return await this.service.getActiveUserById(id);
   }
+
   // Обновление пользователя
+  @Roles(ROLE.CLIENT)
   @Put(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   // localhost:3000/users/12345
@@ -48,6 +54,7 @@ class UsersController {
   ) {
     await this.service.updateUser(id, updateDto);
   }
+  @Roles(ROLE.ADMIN)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteUserRequest(
@@ -56,6 +63,7 @@ class UsersController {
     await this.service.deleteUserById(id);
   }
 
+  @Roles(ROLE.ADMIN)
   @Put(':id/restore')
   @HttpCode(HttpStatus.NO_CONTENT)
   async restoreUserRequest(
@@ -63,6 +71,7 @@ class UsersController {
   ): Promise<void> {
     await this.service.restoreUserById(id);
   }
+  @Roles(ROLE.ADMIN)
   @Put(':userId/se-role/:role')
   @HttpCode(HttpStatus.NO_CONTENT)
   async setUserRoleRequest(

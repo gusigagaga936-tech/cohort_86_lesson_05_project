@@ -15,6 +15,8 @@ import CarsService from './cars.service.js'
 import { CarsSaveDto } from './dto/requests/cars.save-dto.js'
 import { CarsDto } from './dto/responses/cars.dto.js'
 import { CarsUpdateDto } from './dto/requests/cars.update-dto.js'
+import { Roles } from '../auth/auth.decorators.js';
+import { ROLE } from '../users/enums/role.enum.js' 
 
 
 // https:localhost:3000/cars
@@ -22,20 +24,23 @@ import { CarsUpdateDto } from './dto/requests/cars.update-dto.js'
 class CarsController {
     constructor(private readonly service: CarsService) {}
 
-    // отвечаем на запрос пользывателя на создание машины
+    // отвечаем на запрос пользывателя на создание машины (create car)
+    @Roles(ROLE.ADMIN, ROLE.AGENT)
     @Post()
     @HttpCode(HttpStatus.CREATED)
     async createCarRequest(@Body() saveCarDto: CarsSaveDto): Promise<CarsDto> {
         return await this.service.createCar(saveCarDto)
     }
 
-    // Получить вск активные cars
+    // Получить всe активные cars
+    @Roles(ROLE.ADMIN, ROLE.AGENT)
     @Get()
     async getAllActiveCarsRequest(): Promise<CarsDto[]> {
         return await this.service.getAllActiveCars();
     }
 
     // получить активный car по id
+    @Roles(ROLE.ADMIN, ROLE.AGENT, ROLE.CLIENT)
     @Get(":id")
     @HttpCode(HttpStatus.OK)
 
@@ -44,6 +49,7 @@ class CarsController {
     }
 
     // Обновить существующую car по id
+    @Roles(ROLE.AGENT)
     @Put(":id")
     @HttpCode(HttpStatus.NO_CONTENT)
     async updateCarByIdRequest(
@@ -56,6 +62,7 @@ class CarsController {
     }
 
     // Удалить car по id
+    @Roles(ROLE.ADMIN)
     @Delete(':id')
     @HttpCode(HttpStatus.NO_CONTENT)
     async deleteCarByIdRequest(
@@ -65,6 +72,7 @@ class CarsController {
     }
 
     // 
+    @Roles(ROLE.ADMIN)
     @Put(':id/restore')
     @HttpCode(HttpStatus.NO_CONTENT)
     async restoreByIdRequest(
@@ -74,6 +82,7 @@ class CarsController {
     }
 
     // Добавить owner for active car
+    @Roles(ROLE.ADMIN, ROLE.AGENT)
     @Put(':carId/set-owner/:userId')
     @HttpCode(HttpStatus.NO_CONTENT)
     async setOwnerToActiveCarRequest(
