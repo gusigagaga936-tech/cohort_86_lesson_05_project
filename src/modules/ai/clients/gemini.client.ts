@@ -13,6 +13,7 @@ class GeminiClient {
     // Отправить промт на Google Gemini и получить ответ от него
     async generateContent (message: string): Promise<string> {
         try {
+            console.log("")
         const responseFromAI: GenerateContentResponse = 
             await this.genAI.models.generateContent({
             model: process.env.GEMINI_MODEL!,
