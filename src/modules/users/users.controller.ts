@@ -44,7 +44,7 @@ class UsersController {
   }
 
   // Обновление пользователя
-  @Roles(ROLE.CLIENT)
+  @Roles(ROLE.CLIENT, ROLE.ADMIN)
   @Put(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   // localhost:3000/users/12345
@@ -82,3 +82,8 @@ class UsersController {
   }
 }
 export default UsersController;
+
+// {
+// "email": "nikita@test.com",
+// "password": "qweRty007"
+// }

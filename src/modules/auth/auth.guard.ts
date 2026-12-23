@@ -14,6 +14,7 @@ import { UsersService } from '../users/users.service.js';
 
 // CatActivate - это интерфейс (правило), которому должен следовать любой Guard в NestJS.
 // он обязывает нас создавать внутри класса метод canActivate(), который вернет true (если пропускает запрос) и false (если запрещает запрос)
+@Injectable()
 class AuthGuard implements CanActivate {
     constructor (
         private readonly reflector: Reflector, // - специальный помощник, который умеет читать метаданные (скрытые маркеры(наклейки)),
@@ -68,4 +69,9 @@ export default AuthGuard;
 // "email": "igor@test.com",
 // "password": "Admin-1234",
 // "name": "Igor"
+// }
+
+// {
+// "email": "nikita@test.com",
+// "password": "qweRty007"
 // }

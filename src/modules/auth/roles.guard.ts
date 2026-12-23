@@ -29,7 +29,7 @@ class RolesGuard {
             const user = context.switchToHttp().getRequest().user;
 
             if(!user || !roles.includes(user.role)) {
-                throw new ForbiddenException("Access ddenied");
+                throw new ForbiddenException("Access denied");
             }
             return true;
         }

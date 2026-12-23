@@ -5,7 +5,9 @@ const swaggerConfig = new DocumentBuilder()
 .setTitle("Insurance API")
 .setDescription("Backend API for insurance project")
 .setVersion('1.0')
+.addBearerAuth()
+.addSecurityRequirements('bearer')
 .build();
 
-export const createSwaggerDocument =(app: INestApplication) =>
+export const createSwaggerDocument = (app: INestApplication) =>
     SwaggerModule.createDocument(app, swaggerConfig);
